@@ -1,0 +1,20 @@
+{
+  "name": "linkora-full-orbit-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-command live Stellar testnet demo and verification dashboard for Linkora Social (Stellar Hacks: Full Orbit).",
+  "type": "module",
+  "scripts": {
+    "demo": "node cli.mjs",
+    "start": "node cli.mjs",
+    "dashboard": "node dashboard.mjs",
+    "verify": "node verify.mjs",
+    "verify:backend": "node verify-backend.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}
