@@ -49,6 +49,7 @@ In ~1–2 minutes `npm run demo` prints green `✓` checks and Stellar Expert li
 | `npm run test:contract` | 16 Soroban Rust unit tests (happy paths, auth, fees, handles, caps, errors, TTL/storage, upgrades). | Rust toolchain + `cargo` |
 | `npm run verify:contract` | Shell equivalent of clean rebuild + `stellar contract fetch` + `cmp` against on-chain Wasm. | Rust + Stellar CLI `30.0.1` |
 | `npm run demo:verify:backend` | Loads the compiled **NestJS `StellarService`** directly in Node and calls its real `recordTipOnChain()` method — proving the backend settles real atomic Soroban `tip()` transactions (no MongoDB/HTTP server needed). | Build backend first (below) |
+| `npm run demo:agent` | 6-step **x402 agent demo**: an AI agent discovers the payment-gated creator stats endpoint, receives an HTTP 402 challenge, funds an ephemeral keypair, builds a real Soroban SAC `transfer()` auth entry, retries with `X-Payment-Signature`, and prints live on-chain creator stats. | Backend running on `:3000` (`corepack pnpm start:dev`) |
 
 To run the backend-code verifier (`npm run demo:verify:backend`):
 
@@ -62,6 +63,8 @@ npm run verify:backend
 ```
 
 See [`demo/README.md`](demo/README.md) for dashboard API details, curl examples, env overrides, and the IPv6/Happy-Eyeballs network workaround built into the demo.
+
+**DoraHacks / judge packet:** [`docs/SUBMISSION.md`](docs/SUBMISSION.md) contains ready-to-paste BUIDL copy, a rubric-to-evidence map, and a 10-minute judge walkthrough.
 
 ---
 
@@ -485,10 +488,11 @@ These exist in the pre-existing app/backend and are **not** used by `tip` / `tip
 
 ## CI
 
-`.github/workflows/ci.yml` runs on push/PR to `main`:
-- **Contract**: `cargo test --locked` in `contracts/linkora-social`.
+`.github/workflows/ci.yml` runs 4 jobs on push/PR to `main`:
+- **Contract**: `cargo test --locked` in `contracts/linkora-social` (16 tests).
 - **Mobile type-check**: `pnpm install --frozen-lockfile --ignore-scripts` then `tsc --noEmit` at repo root.
-- **Backend build**: `pnpm install --frozen-lockfile` then `nest build` in `linkora-socials-backend`.
+- **Backend build**: `pnpm install --frozen-lockfile --ignore-scripts` then `nest build` in `linkora-socials-backend`.
+- **Demo package**: `npm ci --prefix demo` plus `node --check` on all 6 demo entrypoints.
 
 The heavy Expo native prebuild, mobile E2E, and Rust→Wasm reproducible rebuild are kept out of required CI to keep runs fast and deterministic; judges can run all of them locally with the commands above.
 

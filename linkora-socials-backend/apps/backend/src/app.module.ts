@@ -21,6 +21,7 @@ import { BlockchainMonitorModule } from './modules/blockchain-monitor/blockchain
 import { FirebaseModule } from './modules/firebase/firebase.module';
 import { MiniAppsModule } from './modules/mini-apps/mini-apps.module';
 import { WaitlistModule } from './modules/waitlist/waitlist.module';
+import { CreatorsModule } from './modules/creators/creators.module';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { WaitlistModule } from './modules/waitlist/waitlist.module';
     BlockchainMonitorModule,
     MiniAppsModule,
     WaitlistModule,
+    CreatorsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

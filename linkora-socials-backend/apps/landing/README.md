@@ -2,6 +2,8 @@
 
 Next.js landing page with Framer Motion animations for Linkora.
 
+> **Hackathon scope:** this landing page is pre-existing product UI and is **not** claimed as Dec 14–29, 2026 hackathon work. The `#onchain` section links to the live Soroban tipping primitive, Stellar Registry publication, and one-command judge demo; in-app custodial wallet signing, Horizon fallback, and simulated mini-apps/tokenization are disclosed on that section and in the root `README.md`.
+
 ## Features
 
 - ⚡ Built with Next.js 14 and TypeScript
@@ -106,8 +108,14 @@ NEXT_PUBLIC_WEB_URL=https://linkora-socials.vercel.app
 
 # Android APK download URL (defaults to the current EAS build artifact)
 NEXT_PUBLIC_APK_URL=https://expo.dev/artifacts/eas/0BBF4LyT28P_GDXwACOtHzN-hyeo8KPyfjIWAQniWWg.apk
+
+# Live Stellar testnet contract shown in the #onchain section
+NEXT_PUBLIC_LINKORA_SOCIAL_CONTRACT_ID=CBLY4CTFEXNRDZQRJ67WMCXEP36SVD73T6L6FGWYBXQ5HWX5POSPDTWU
 ```
 
+- `NEXT_PUBLIC_LINKORA_SOCIAL_CONTRACT_ID` — contract ID rendered in the
+  **On-chain proof** section and linked to Stellar Expert (defaults to the v2
+  deployment `CBLY4CTF…DTWU`).
 - `NEXT_PUBLIC_WEB_URL` — target of the **Get Started** buttons (hero, nav, CTA
   section) and the iOS "continue on web" option in the download suggestion.
 - `NEXT_PUBLIC_APK_URL` — the download hyperlink for the Android banner. It

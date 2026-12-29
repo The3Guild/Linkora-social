@@ -319,6 +319,7 @@ async function main() {
   console.log(`  Direct tip tx:   ${txExplorerUrlFor(tip1Tx.hash)}`);
   console.log(`  Handle tip tx:   ${txExplorerUrlFor(tip2Tx.hash)}`);
   console.log(`  Creator handle:  ${handle} -> ${creatorAddr}`);
+  console.log(`\n${c.dim}Next: npm run demo:dashboard (interactive tips) · npm run demo:verify (provenance) · see docs/SUBMISSION.md for the judge checklist.${c.reset}`);
 }
 
 main().catch((err) => {

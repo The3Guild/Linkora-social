@@ -56,3 +56,26 @@
 ## Conventions
 - Mobile: path alias `@/*` (`tsconfig.json`), NativeWind/Tailwind classes, TanStack Query in `hooks/`, `ApiClient` in `lib/api.ts` attaching `Bearer` token and prefixing `EXPO_PUBLIC_API_URL`. Keep i18n keys in sync across `locales/*.json` (12 languages).
 - Honesty rule for docs/PRs: only claim work from Dec 14–29, 2026 as hackathon work (see README "Hackathon Scope" section). Always disclose custodial backend key signing, Horizon fallback behavior, and mocked pre-existing services (`encrypt.ts` FHE mock, `ika.ts` mock, synthetic post-token IDs, mini-app game/swap simulations).
+
+## x402 Agent Payments module (added Dec 28, 2026)
+
+- **Backend:** `linkora-socials-backend/apps/backend/src/modules/creators/`
+  - `creators.service.ts` — calls `server.simulateTransaction()` for three Soroban read-only views (`creator_earned`, `creator_tip_count`, `handle_of`) in parallel. Uses a random keypair as dummy source account (simulation only; no signing needed). Returns `CreatorStats`.
+  - `x402.middleware.ts` — NestJS middleware implementing HTTP 402 challenge/response. `X402_DEMO_MODE=true` (default) skips on-chain settlement and accepts any non-trivial base64 header. `X402_DEMO_MODE=false` calls the facilitator `/verify` endpoint. Key env vars: `X402_PRICE_STROOPS`, `X402_PAY_TO_ADDRESS`, `X402_PAYMENT_TOKEN`, `X402_FACILITATOR_URL`, `X402_DEMO_MODE`.
+  - `creators.controller.ts` — `GET /api/creators/:address/stats` (x402-gated) and `GET /api/creators/x402/info` (free discovery).
+  - `creators.module.ts` — registers middleware only on `creators/*/stats` (not on the info route).
+  - `app.module.ts` — imports `CreatorsModule`.
+- **Demo:** `demo/agent.mjs` — 6-step agent demo (discover → probe 402 → fund → build auth entry → retry with header → display stats). Run with `npm run demo:agent` (backend must be running). Falls back to demo token if Soroban RPC is unreachable.
+- **Root script:** `npm run demo:agent` added to root `package.json`.
+- **x402 SDK note:** `@x402/stellar` npm package exists but was not added as a backend dependency to avoid a pnpm lockfile conflict with stellar-sdk 13.3.0. The middleware is hand-implemented and compatible with any x402 v1 facilitator. For production, install `@x402/stellar` from the separate `linkora-socials-backend/` pnpm workspace.
+
+## Smart Account Kit / Passkey signing (added Dec 28, 2026)
+
+- **Mobile:** `services/passkey-signing.ts`
+  - `PasskeySigningService.tipWithPasskey(params, custodialFallback)` — tries passkey signing via `@stellar/smart-account-kit`, falls back to custodial on any error.
+  - `PasskeySigningService.getOrCreateSmartAccount()` — triggers WebAuthn `connectWallet()` flow.
+  - `PasskeySigningService.isAvailable()` — checks for `navigator.credentials.create` (false in Expo Go, true in a dev build with a native WebAuthn module).
+  - Feature-flagged: `EXPO_PUBLIC_PASSKEY_ENABLED=false` by default. All SDK imports are dynamic (`await import(...)`) so the bundle compiles and the app functions even without `@stellar/smart-account-kit` installed.
+  - **To fully enable:** install `@stellar/smart-account-kit`, add a React Native WebAuthn native module, set `EXPO_PUBLIC_PASSKEY_ENABLED=true`, set `EXPO_PUBLIC_OZ_RELAYER_API_KEY`.
+- **New env vars (mobile `.env.example`):** `EXPO_PUBLIC_PASSKEY_ENABLED`, `EXPO_PUBLIC_OZ_RELAYER_API_KEY`, `EXPO_PUBLIC_OZ_RELAYER_URL`.
+- **New env vars (backend `.env.example`):** `X402_PRICE_STROOPS`, `X402_PAYMENT_TOKEN`, `X402_PAY_TO_ADDRESS`, `X402_FACILITATOR_URL`, `X402_DEMO_MODE`.

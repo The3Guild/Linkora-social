@@ -8,6 +8,7 @@ import {
   Coins,
   Cpu,
   Dice5,
+  ExternalLink,
   Gamepad2,
   Gift,
   Globe,
@@ -26,7 +27,17 @@ import Logo from '@/components/Logo'
 import SiteHeader from '@/components/SiteHeader'
 import WaitlistForm from '@/components/WaitlistForm'
 import DownloadSuggestion from '@/components/DownloadSuggestion'
-import { APK_URL, CONTACT_EMAIL, WEB_URL, externalProps } from '@/lib/links'
+import {
+  APK_URL,
+  CONTRACT_ID,
+  CONTRACT_URL,
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  REGISTRY_CONTRACT_URL,
+  REGISTRY_WASM_URL,
+  WEB_URL,
+  externalProps,
+} from '@/lib/links'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -46,25 +57,25 @@ interface Feature {
 const features: Feature[] = [
   {
     icon: Coins,
-    title: 'Tokenized posts',
+    title: 'Atomic on-chain tips',
     description:
-      'Every post you publish becomes a tradeable asset. Your content holds intrinsic value that grows with your audience.',
+      'Tip creators by @handle or Stellar address in one atomic Soroban call: creator payout, bounded protocol fee and immutable receipt commit together, or nothing moves.',
     accent: 'from-navy to-teal',
     tint: 'text-teal-soft',
   },
   {
     icon: Zap,
-    title: 'Settles in seconds',
+    title: 'Built for Stellar speed',
     description:
-      'Powered by Stellar. Sub-second finality and effectively zero fees — Web3 without the wait or the gas wars.',
+      'Settled on Stellar testnet via Soroban — a few seconds to finality with a 0.5% on-chain protocol fee hard-capped at 5% in contract code.',
     accent: 'from-gold to-gold-deep',
     tint: 'text-gold',
   },
   {
     icon: Shield,
-    title: 'You own the account',
+    title: 'Verifiable creator earnings',
     description:
-      'Self-custodial wallet, on-chain content, no platform takedowns. Nobody can ban you or freeze your earnings.',
+      'On-chain handle registry, immutable TipRecords and public creator_earned counters — anyone can audit payouts on Stellar Expert.',
     accent: 'from-teal to-navy',
     tint: 'text-lilac-soft',
   },
@@ -136,28 +147,28 @@ const miniApps: { icon: LucideIcon; name: string; desc: string; tint: string }[]
 const steps = [
   {
     title: 'Create your wallet',
-    desc: 'Sign up and a self-custodial Stellar wallet is generated for you. No seed phrase gymnastics, no bank.',
+    desc: 'Sign up and an app-managed Stellar testnet wallet is generated for you. Non-custodial wallet signing is on the roadmap.',
     icon: Wallet,
   },
   {
     title: 'Post and publish',
-    desc: 'Share text, photos and video. Optionally tokenize the post so your audience can back it.',
+    desc: 'Share text, photos and video, then tip posts in XLM through the on-chain Soroban contract.',
     icon: Sparkles,
   },
   {
     title: 'Earn in XLM',
-    desc: 'Tips, token trades and engagement land straight in your wallet. Linkora takes zero percent.',
+    desc: 'Soroban tips pay the creator directly with a 0.5% protocol fee (hard-capped at 5% in code).',
     icon: TrendingUp,
   },
 ]
 
 const stats = [
-  { value: '$0', label: 'Platform fees', icon: Wallet },
-  { value: '<1s', label: 'Settlement', icon: Zap },
-  { value: '100%', label: 'Self-custody', icon: Lock },
-  { value: '24/7', label: 'Always on', icon: Globe },
-  { value: '100k+', label: 'TPS capacity', icon: Cpu },
-  { value: '0', label: 'Censorship risk', icon: Shield },
+  { value: '0.5%', label: 'Protocol fee (5% cap)', icon: Wallet },
+  { value: '1 tx', label: 'Atomic tip + fee + receipt', icon: Zap },
+  { value: '16', label: 'Rust unit tests', icon: Lock },
+  { value: '24/7', label: 'Testnet live', icon: Globe },
+  { value: '100%', label: 'Open source (MIT)', icon: Cpu },
+  { value: '1 cmd', label: 'Judge demo', icon: Shield },
 ]
 
 const highlights = [
@@ -175,6 +186,7 @@ const footerGroups = [
   {
     title: 'Product',
     links: [
+      { label: 'On-chain proof', href: '#onchain' },
       { label: 'Features', href: '#features' },
       { label: 'Mini Apps', href: '#mini-apps' },
       { label: 'How it works', href: '#how-it-works' },
@@ -184,10 +196,11 @@ const footerGroups = [
   {
     title: 'Build',
     links: [
+      { label: 'GitHub (MIT)', href: GITHUB_URL },
+      { label: 'Stellar Expert contract', href: CONTRACT_URL },
+      { label: 'Stellar Registry', href: REGISTRY_CONTRACT_URL },
       { label: 'Open the web app', href: WEB_URL },
       { label: 'Download for Android', href: APK_URL },
-      { label: 'Stellar network', href: 'https://stellar.org' },
-      { label: 'Join the waitlist', href: '#download' },
     ],
   },
   {
@@ -238,7 +251,7 @@ export default function Home() {
                   className="eyebrow"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                  Built on Stellar
+                  Built on Stellar · Stellar Hacks: Full Orbit
                 </motion.div>
 
                 <motion.h1
@@ -259,9 +272,9 @@ export default function Home() {
                   transition={{ duration: 0.7, delay: 0.14 }}
                   className="lede mt-6 max-w-xl text-pretty"
                 >
-                  Linkora turns every post into an asset you own. Post, get tipped, and let your
-                  audience back you — all settled on Stellar in under a second, with zero platform
-                  fees.
+                  Post, get tipped by @handle or Stellar address, and earn verifiable XLM via our
+                  atomic Soroban contract on Stellar testnet — with a 0.5% protocol fee hard-capped
+                  at 5% in code.
                 </motion.p>
 
                 <motion.div
@@ -289,15 +302,15 @@ export default function Home() {
                 >
                   <span className="chip">
                     <BadgeCheck className="h-4 w-4 text-gold" />
-                    Self-custodial
+                    Atomic Soroban tips
                   </span>
                   <span className="chip">
                     <Zap className="h-4 w-4 text-gold" />
-                    Sub-second finality
+                    On-chain receipts
                   </span>
                   <span className="chip">
                     <Shield className="h-4 w-4 text-gold" />
-                    Zero censorship
+                    Open source · MIT
                   </span>
                 </motion.div>
               </div>
@@ -324,6 +337,98 @@ export default function Home() {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+
+        {/* ---------------- Full Orbit on-chain proof ---------------- */}
+        <section id="onchain" className="anchor-offset hairline border-y py-24 sm:py-32">
+          <div className="container-page">
+            <SectionHeading
+              eyebrow="Stellar Hacks: Full Orbit · Live on testnet"
+              title="Every tip is verifiable on-chain"
+              description="Built Dec 14–29, 2026: an atomic Soroban tipping primitive with creator handles, published to Stellar Registry and backed by a byte-identical reproducible build."
+            />
+
+            <div className="mt-14 grid gap-5 lg:grid-cols-3">
+              {[
+                {
+                  icon: Shield,
+                  title: 'Atomic Soroban settlement',
+                  body: 'tip() / tip_handle() transfer net XLM to the creator, route the 0.5% fee to treasury, write an immutable TipRecord and emit a tip event inside one invocation.',
+                  href: CONTRACT_URL,
+                  cta: 'Inspect contract on Stellar Expert',
+                },
+                {
+                  icon: BadgeCheck,
+                  title: 'Stellar Registry + provenance',
+                  body: 'Published as unverified/linkora-social v0.1.0 with embedded contractmetav0 source_sha256; a clean-room rebuild matches the on-chain Wasm byte-for-byte.',
+                  href: REGISTRY_WASM_URL,
+                  cta: 'View published Wasm on Registry',
+                },
+                {
+                  icon: Cpu,
+                  title: 'One-command judge demo',
+                  body: 'cd demo && npm install && npm run demo — real Friendbot-funded testnet tips, handle registration, revert checks, events and provenance assertions.',
+                  href: `${GITHUB_URL}#-judge-quickstart--one-command-live-testnet`,
+                  cta: 'Open GitHub quickstart (MIT)',
+                },
+              ].map(({ icon: Icon, title, body, href, cta }) => (
+                <motion.article
+                  key={title}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={viewport}
+                  variants={fadeUp}
+                  transition={{ duration: 0.55 }}
+                  className="surface surface-hover flex flex-col p-6 sm:p-7"
+                >
+                  <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-navy to-teal">
+                    <Icon className="h-5 w-5 text-white" />
+                  </span>
+                  <h3 className="heading-md text-lg text-white">{title}</h3>
+                  <p className="mt-3 flex-1 text-[15px] leading-relaxed text-white/55">{body}</p>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:underline"
+                  >
+                    {cta}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </motion.article>
+              ))}
+            </div>
+
+            <div className="surface mt-6 p-6 sm:p-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                Verifiable deployment identifiers · Stellar Testnet
+              </p>
+              <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-white/45">Contract ID (v2)</dt>
+                  <dd className="mt-1 break-all font-mono text-xs text-white/80">
+                    {CONTRACT_ID}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-white/45">Registry package / Wasm version</dt>
+                  <dd className="mt-1 font-mono text-xs text-white/80">
+                    <a href={REGISTRY_CONTRACT_URL} target="_blank" rel="noreferrer" className="link-quiet">
+                      unverified/linkora-social
+                    </a>{' '}
+                    · v0.1.0
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-5 text-xs leading-relaxed text-white/40">
+                Testnet only. In the full app, tips are signed by the backend with custodial
+                user-encrypted keys; the judge demo signs directly with fresh ephemeral keys.
+                Horizon fallback is a real XLM payment but not a Soroban contract receipt.
+                Pre-existing mini-apps and tokenization features are simulated as disclosed in the
+                README.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -371,7 +476,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Mini Apps"
               title="An app suite, not a single app"
-              description="Six mini-apps ship inside Linkora on day one — trading, games and rewards, all funded from the same wallet."
+              description="Pre-existing mini-app screens included in the app for context — their game economics, swaps and tokenized post IDs are simulated, not part of the hackathon Soroban primitive."
             />
 
             <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -393,8 +498,8 @@ export default function Home() {
                   <div className="min-w-0">
                     <h3 className="font-semibold text-white">{app.name}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-white/50">{app.desc}</p>
-                    <span className="mt-3 inline-flex rounded-full bg-gold/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold">
-                      Live
+                    <span className="mt-3 inline-flex rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/55">
+                      Simulated
                     </span>
                   </div>
                 </motion.div>
@@ -494,7 +599,7 @@ export default function Home() {
                 className="rounded-4xl border border-white/10 bg-white/[0.03] p-8 sm:p-12"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                  Inside the app
+                  Illustrative app preview
                 </p>
                 <dl className="mt-8 space-y-7">
                   {[
@@ -535,8 +640,8 @@ export default function Home() {
                   Own your audience. Own your earnings.
                 </h2>
                 <p className="lede mt-5 text-pretty">
-                  Linkora is free to join, takes zero percent of what you earn, and works on web and
-                  Android today.
+                  Linkora is free to join, settles real on-chain Soroban tips with a 0.5% protocol
+                  fee (hard-capped at 5%), and is open source under MIT.
                 </p>
 
                 <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -596,7 +701,7 @@ export default function Home() {
 
           <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.07] pt-8 sm:flex-row sm:items-center">
             <p className="text-xs text-white/35">
-              © {new Date().getFullYear()} Linkora. All rights reserved.
+              © {new Date().getFullYear()} Linkora. MIT License.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/35">
               <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet text-xs">

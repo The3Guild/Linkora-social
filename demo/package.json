@@ -9,7 +9,8 @@
     "start": "node cli.mjs",
     "dashboard": "node dashboard.mjs",
     "verify": "node verify.mjs",
-    "verify:backend": "node verify-backend.mjs"
+    "verify:backend": "node verify-backend.mjs",
+    "agent": "node agent.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

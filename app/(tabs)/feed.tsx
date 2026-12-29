@@ -105,10 +105,10 @@ export default function FeedScreen() {
     setShowBuyTokenModal(true);
   };
 
-  const submitTip = async (amount: number) => {
+  const submitTip = async (amount: number, message?: string) => {
     if (!selectedPost) return;
     try {
-      const res = await tipPostAsync({ postId: selectedPost.id, amount });
+      const res = await tipPostAsync({ postId: selectedPost.id, amount, message });
       setTipSuccess({
         amount,
         username: selectedPost.author.username,

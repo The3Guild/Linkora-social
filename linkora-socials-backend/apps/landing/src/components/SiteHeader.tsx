@@ -7,6 +7,7 @@ import Logo from '@/components/Logo'
 import { WEB_URL } from '@/lib/links'
 
 const NAV_LINKS = [
+  { href: '#onchain', label: 'On-chain proof' },
   { href: '#features', label: 'Features' },
   { href: '#mini-apps', label: 'Mini Apps' },
   { href: '#how-it-works', label: 'How it works' },

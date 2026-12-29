@@ -365,6 +365,7 @@ const HTML = `<!doctype html>
         <a id="lnk-reg-contract" href="#" target="_blank" rel="noreferrer">Stellar Registry (contract) ↗</a>
         <a id="lnk-reg-wasm" href="#" target="_blank" rel="noreferrer">Stellar Registry (Wasm v0.1.0) ↗</a>
         <a id="lnk-gh" href="#" target="_blank" rel="noreferrer">GitHub source ↗</a>
+        <a href="${GITHUB_REPO_URL}/blob/main/docs/SUBMISSION.md" target="_blank" rel="noreferrer">Judge checklist ↗</a>
       </div>
     </div>
     <div id="ver-badge" class="badge">Checking on-chain source…</div>

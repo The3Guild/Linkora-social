@@ -48,10 +48,10 @@ export default function PostDetailsScreen() {
     }
   };
 
-  const handleTip = async (amount: number) => {
+  const handleTip = async (amount: number, message?: string) => {
     if (!post) return;
     try {
-      const res = await tipPostAsync({ postId: post.id, amount });
+      const res = await tipPostAsync({ postId: post.id, amount, message });
       setTipSuccess({
         amount,
         username: post.author.username,
