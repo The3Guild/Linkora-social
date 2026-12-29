@@ -59,3 +59,17 @@ services:
         sync: false
       - key: FIREBASE_SERVICE_ACCOUNT
         sync: false
+      - key: LINKORA_SOROBAN_TIPS_DISABLED
+        value: "false"
+      - key: LINKORA_TIP_TOKEN_CONTRACT
+        value: ""
+      - key: X402_PRICE_STROOPS
+        value: "10000"
+      - key: X402_PAYMENT_TOKEN
+        value: ""
+      - key: X402_PAY_TO_ADDRESS
+        value: GBPONAGI55WMCMZFU2XIAY6IOV72G4BA2YYHWVJL7BEJKFG6SMEYOUEC
+      - key: X402_FACILITATOR_URL
+        value: https://x402.org/facilitator
+      - key: X402_DEMO_MODE
+        value: "true"
